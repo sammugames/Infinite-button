@@ -18,7 +18,7 @@
 
   <div id="grid" class="grid-10x10"></div>
 
-  <audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+  <audio id="bgm" src="bgm.mp3" loop></audio>
 
   <script>
     const score = localStorage.getItem("score") || 0;
@@ -33,12 +33,9 @@
 
     musicBtn.onclick = () => {
       if (bgm.paused) {
-        bgm.play().then(() => {
-          musicBtn.textContent = "No Music";
-          localStorage.setItem("musicOff", "false");
-        }).catch(() => {
-          alert("bgm.mp3 load nahi ho paayi! Check karo ki file valid mp3 hai.");
-        });
+        bgm.play();
+        musicBtn.textContent = "No Music";
+        localStorage.setItem("musicOff", "false");
       } else {
         bgm.pause();
         musicBtn.textContent = "Play Music";
@@ -47,11 +44,8 @@
     };
 
     if (localStorage.getItem("musicOff") === "false") {
-      bgm.play().then(() => {
-        musicBtn.textContent = "No Music";
-      }).catch(() => {
-        musicBtn.textContent = "Play Music";
-      });
+      bgm.play();
+      musicBtn.textContent = "No Music";
     }
 
     document.getElementById("quit-btn").onclick = () => {
