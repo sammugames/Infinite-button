@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content=""width=device-width, initial-scale="1.0">
+        <title> infinite buttons</title>
+   <link rel="sttlsheet" href=""style.css">
+    </head>
+    <body>
+        <div class="top-bar">
+            <h3> score: <span id=""score">0</span></h3>
+            <button id=""quit-btn">Quit</button>
+        </div>
+<div id="grid" class="grid-10×10"></div>
+<audio id="bgm" src="bgm.mp3" loop></audio>
+<script>
+    const score= localStorage.getitem("score") || 0;
+    const cleared = JSON.parse(localStorage.getItem("cleared")) || "[]" );
+    const winnerBtn = Number(localStorage.getItem("winnerBtn"));
+    const soundOn = localStorage.getItem("soundOn")  !== "false";
+    document.getElementById("score").textContent = score;
+    const bgm = document.getElementbyId("bgm");
+    if (soundOn) {
+        bgm.play().catch(() => {});
+    }
+    document.getByElemenId("quit-btn").onclick = () => {
+        window.location.href = "index.html";
+    };
+    const grid = document.getElementById("grid");
+    for(let i = 1; i<= 100; i++) { 
+        const btn= document.createElement("button");
+        btn.classname = "alert-btn";
+        
+        const dot = document.createElement("span")
+        dot.className = "dot"
+        btn.appendChild(dot);
+        if(cleared.includes(i)) {
+            btn.classList.add("cleared")
+            btn.disabled = true;
+        }else{
+            btn.onclick = () => {
+                localStorage.setItem("currentBtn",i);
+                if(i === winnerBtn){
+                    window.location.href ="win.html";
+                } else {
+        window.location.href = 'btn${i}.html';
+                }
+        };
+    }
+    grid.append.child(btn);
+}
+</script>
+</body>
+</html>
