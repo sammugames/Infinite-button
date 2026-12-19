@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html>
-<head> <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width. initial-scale=1.0">
-<title>INFINITE BUTTONS:100vaults </title>
-<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Buttons</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="box">
-<h1>welcome to infinite buttons</h1>
-<button id="sound-btn">sound: ON</button>
-<button id="start-btn">Start game</button>
-</div>
-<audio id="bgm" src="bgm.mp3" loop></audio>
+
+  <div class="box">
+    <h1>Welcome to Infinite Buttons</h1>
+    <button id="sound-btn">Sound: ON</button>
+    <button id="start-btn">Start Game</button>
+  </div>
+
+  <audio id="bgm" src="bgm.mp3" loop></audio>
+
   <script>
     let soundOn = localStorage.getItem("soundOn") !== "false";
     const soundBtn = document.getElementById("sound-btn");
@@ -25,7 +29,7 @@
       localStorage.setItem("soundOn", soundOn);
       soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
       if (soundOn) {
-        bgm.play();
+        bgm.play().catch(() => {});
       } else {
         bgm.pause();
       }
@@ -38,5 +42,6 @@
       window.location.href = "game.html";
     };
   </script>
+
 </body>
 </html>
