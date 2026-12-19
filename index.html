@@ -12,24 +12,31 @@
 <button id="start-btn">Start game</button>
 </div>
 <audio id="bgm" src="bgm.mp3" loop></audio>
-<script>
-let soundOn = localstorage.getitem("soundOn") !==false
-const soundBtn = document.getElementById("sound-btn");
-const startBtn = document.getElementById("start-btn");
-const bgm = document.getElementById("bgm");
-siundBtn.textcontent = soundOn ? "Sound: ON" :  "SOUND: OFF"
-if (soundOn) {
-    bgm.play();
-}else{
-    bgm.pause();
-  }
-};
-startBtn.onclick = () => {
-    localStorage.setItem("score",0);
-     localStorage.setItem("cleared",JSON.stringify([]));
-     localStorage.setItem("winnerBtn", Math.floor(Math.random() * 100) +1);
-     window.location.href="game.html";
-};
-</script>
+  <script>
+    let soundOn = localStorage.getItem("soundOn") !== "false";
+    const soundBtn = document.getElementById("sound-btn");
+    const startBtn = document.getElementById("start-btn");
+    const bgm = document.getElementById("bgm");
+
+    soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+
+    soundBtn.onclick = () => {
+      soundOn = !soundOn;
+      localStorage.setItem("soundOn", soundOn);
+      soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+      if (soundOn) {
+        bgm.play();
+      } else {
+        bgm.pause();
+      }
+    };
+
+    startBtn.onclick = () => {
+      localStorage.setItem("score", 0);
+      localStorage.setItem("cleared", JSON.stringify([]));
+      localStorage.setItem("winnerBtn", Math.floor(Math.random() * 100) + 1);
+      window.location.href = "game.html";
+    };
+  </script>
 </body>
 </html>
