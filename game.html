@@ -10,15 +10,11 @@
 
   <div class="top-bar">
     <h2>Score: <span id="score">0</span> / 100</h2>
-    <div>
-      <button id="music-btn">Sound: ON</button>
-      <button id="quit-btn">Quit</button>
-    </div>
+    <button id="quit-btn">Quit</button>
   </div>
 
   <div id="grid" class="grid-10x10"></div>
 
-  <script src="sound.js"></script>
   <script>
     const score = localStorage.getItem("score") || 0;
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
@@ -26,19 +22,7 @@
 
     document.getElementById("score").textContent = score;
 
-    const musicBtn = document.getElementById("music-btn");
-    let soundOff = localStorage.getItem("musicOff") === "true";
-    musicBtn.textContent = soundOff ? "Sound: OFF" : "Sound: ON";
-
-    musicBtn.onclick = () => {
-      soundOff = !soundOff;
-      localStorage.setItem("musicOff", soundOff);
-      musicBtn.textContent = soundOff ? "Sound: OFF" : "Sound: ON";
-      if (!soundOff) playClick();
-    };
-
     document.getElementById("quit-btn").onclick = () => {
-      playClick();
       window.location.href = "index.html";
     };
 
@@ -57,15 +41,12 @@
         btn.disabled = true;
       } else {
         btn.onclick = () => {
-          playClick();
           localStorage.setItem("currentBtn", i);
-          setTimeout(() => {
-            if (i === winnerBtn) {
-              window.location.href = "win.html";
-            } else {
-              window.location.href = `btn${i}.html`;
-            }
-          }, 100);
+          if (i === winnerBtn) {
+            window.location.href = "win.html";
+          } else {
+            window.location.href = `btn${i}.html`;
+          }
         };
       }
 
