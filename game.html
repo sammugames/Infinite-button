@@ -9,19 +9,38 @@
 <body>
 
   <div class="top-bar">
-    <h2>Score: <span id="score">0</span> / 100</h2>
-    <button id="quit-btn">Quit</button>
+    <h2>Score: <span id="score">0</span> | Luck: <span id="luck">1%</span></h2>
+    <div>
+      <button id="reset-btn">Reset</button>
+      <button id="quit-btn">Quit</button>
+    </div>
   </div>
 
   <div id="grid" class="grid-10x10"></div>
 
   <script>
-    const score = localStorage.getItem("score") || 0;
+    const score = Number(localStorage.getItem("score") || 0);
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
     const winnerBtn = Number(localStorage.getItem("winnerBtn"));
     const shuffledPages = JSON.parse(localStorage.getItem("shuffledPages") || "[]");
 
+    const remaining = 100 - cleared.length;
+    const baseChance = Math.round((1 / remaining) * 100);
+    const bonusChance = Math.floor(score / 10) * 3;
+    const winChance = Math.min(95, baseChance + bonusChance);
+
     document.getElementById("score").textContent = score;
+    document.getElementById("luck").textContent = winChance + "%";
+
+    document.getElementById("reset-btn").onclick = () => {
+      let pages = Array.from({ length: 100 }, (_, idx) => idx + 1);
+      pages.sort(() => Math.random() - 0.5);
+      localStorage.setItem("score", 0);
+      localStorage.setItem("cleared", JSON.stringify([]));
+      localStorage.setItem("winnerBtn", Math.floor(Math.random() * 100) + 1);
+      localStorage.setItem("shuffledPages", JSON.stringify(pages));
+      window.location.reload();
+    };
 
     document.getElementById("quit-btn").onclick = () => {
       window.location.href = "index.html";
@@ -43,7 +62,9 @@
       } else {
         btn.onclick = () => {
           localStorage.setItem("currentBtn", i);
-          if (i === winnerBtn) {
+          const luckyRoll = Math.random() * 100 < bonusChance;
+
+          if (i === winnerBtn || luckyRoll) {
             window.location.href = "win.html";
           } else {
             const pageNum = shuffledPages[i - 1] || i;
