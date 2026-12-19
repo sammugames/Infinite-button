@@ -11,15 +11,14 @@
   <div class="top-bar">
     <h2>Score: <span id="score">0</span> / 100</h2>
     <div>
-      <button id="music-btn">Play Music</button>
+      <button id="music-btn">Sound: ON</button>
       <button id="quit-btn">Quit</button>
     </div>
   </div>
 
   <div id="grid" class="grid-10x10"></div>
 
-  <audio id="bgm" src="bgm.mp3" loop></audio>
-
+  <script src="sound.js"></script>
   <script>
     const score = localStorage.getItem("score") || 0;
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
@@ -27,28 +26,19 @@
 
     document.getElementById("score").textContent = score;
 
-    const bgm = document.getElementById("bgm");
     const musicBtn = document.getElementById("music-btn");
-    bgm.volume = 0.5;
+    let soundOff = localStorage.getItem("musicOff") === "true";
+    musicBtn.textContent = soundOff ? "Sound: OFF" : "Sound: ON";
 
     musicBtn.onclick = () => {
-      if (bgm.paused) {
-        bgm.play();
-        musicBtn.textContent = "No Music";
-        localStorage.setItem("musicOff", "false");
-      } else {
-        bgm.pause();
-        musicBtn.textContent = "Play Music";
-        localStorage.setItem("musicOff", "true");
-      }
+      soundOff = !soundOff;
+      localStorage.setItem("musicOff", soundOff);
+      musicBtn.textContent = soundOff ? "Sound: OFF" : "Sound: ON";
+      if (!soundOff) playClick();
     };
 
-    if (localStorage.getItem("musicOff") === "false") {
-      bgm.play();
-      musicBtn.textContent = "No Music";
-    }
-
     document.getElementById("quit-btn").onclick = () => {
+      playClick();
       window.location.href = "index.html";
     };
 
@@ -67,12 +57,15 @@
         btn.disabled = true;
       } else {
         btn.onclick = () => {
+          playClick();
           localStorage.setItem("currentBtn", i);
-          if (i === winnerBtn) {
-            window.location.href = "win.html";
-          } else {
-            window.location.href = `btn${i}.html`;
-          }
+          setTimeout(() => {
+            if (i === winnerBtn) {
+              window.location.href = "win.html";
+            } else {
+              window.location.href = `btn${i}.html`;
+            }
+          }, 100);
         };
       }
 
