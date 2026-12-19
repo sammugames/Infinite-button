@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box">
+    <div class="timer-text">Time: <span id="timer">10</span>s</div>
+    <h1>Tap 25 times before time runs out!</h1>
+    <p>Taps: <span id="taps">0</span> / 25</p>
+    <button id="tap-btn">TAP ME!</button>
+  </div>
+
+  <script>
+    let time = 10;
+    let taps = 0;
+    const timerEl = document.getElementById("timer");
+    const tapsEl = document.getElementById("taps");
+
+    const countdown = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(countdown);
+        alert("Too slow! Game Over.");
+        window.location.href = "index.html";
+      }
+    }, 1000);
+
+    document.getElementById("tap-btn").onclick = () => {
+      taps++;
+      tapsEl.textContent = taps;
+      if (taps >= 25) {
+        clearInterval(countdown);
+        let score = Number(localStorage.getItem("score") || 0) + 1;
+        let cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
+        cleared.push(Number(localStorage.getItem("currentBtn")));
+        localStorage.setItem("score", score);
+        localStorage.setItem("cleared", JSON.stringify(cleared));
+        window.location.href = "game.html";
+      }
+    };
+  </script>
+
+</body>
+</html>
