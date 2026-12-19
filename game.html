@@ -19,6 +19,7 @@
     const score = localStorage.getItem("score") || 0;
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
     const winnerBtn = Number(localStorage.getItem("winnerBtn"));
+    const shuffledPages = JSON.parse(localStorage.getItem("shuffledPages") || "[]");
 
     document.getElementById("score").textContent = score;
 
@@ -45,7 +46,8 @@
           if (i === winnerBtn) {
             window.location.href = "win.html";
           } else {
-            window.location.href = `btn${i}.html`;
+            const pageNum = shuffledPages[i - 1] || i;
+            window.location.href = `btn${pageNum}.html`;
           }
         };
       }

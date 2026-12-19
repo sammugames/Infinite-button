@@ -15,9 +15,13 @@
 
   <script>
     document.getElementById("start-btn").onclick = () => {
+      let pages = Array.from({ length: 100 }, (_, i) => i + 1);
+      pages.sort(() => Math.random() - 0.5);
+
       localStorage.setItem("score", 0);
       localStorage.setItem("cleared", JSON.stringify([]));
       localStorage.setItem("winnerBtn", Math.floor(Math.random() * 100) + 1);
+      localStorage.setItem("shuffledPages", JSON.stringify(pages));
       window.location.href = "game.html";
     };
   </script>
