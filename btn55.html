@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button 55</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <div class="timer-text">Time: <span id="timer">10</span>s</div>
+    <h1>Which planet has the most visible rings?</h1>
+    <button onclick="check(false)">Mars</button>
+    <button onclick="check(true)">Saturn</button>
+    <button onclick="check(false)">Uranus</button>
+    <button onclick="check(false)">Neptune</button>
+  </div>
+  <script>
+    let time = 10;
+    const timerEl = document.getElementById("timer");
+    const countdown = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) { clearInterval(countdown); fail(); }
+    }, 1000);
+    function check(isRight) {
+      clearInterval(countdown);
+      if (isRight) {
+        let score = Number(localStorage.getItem("score") || 0) + 1;
+        let cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
+        cleared.push(Number(localStorage.getItem("currentBtn")));
+        localStorage.setItem("score", score);
+        localStorage.setItem("cleared", JSON.stringify(cleared));
+        window.location.href = "game.html";
+      } else { fail(); }
+    }
+    function fail() {
+      alert("Wrong or Time's up! Game Over.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
