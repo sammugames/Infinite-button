@@ -10,7 +10,10 @@
 
   <div class="top-bar">
     <h2>Score: <span id="score">0</span> / 100</h2>
-    <button id="quit-btn">Quit</button>
+    <div>
+      <button id="music-btn">No Music</button>
+      <button id="quit-btn">Quit</button>
+    </div>
   </div>
 
   <div id="grid" class="grid-10x10"></div>
@@ -21,14 +24,35 @@
     const score = localStorage.getItem("score") || 0;
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
     const winnerBtn = Number(localStorage.getItem("winnerBtn"));
-    const soundOn = localStorage.getItem("soundOn") !== "false";
+    let musicOff = localStorage.getItem("musicOff") === "true";
 
     document.getElementById("score").textContent = score;
 
     const bgm = document.getElementById("bgm");
-    if (soundOn) {
-      bgm.play().catch(() => {});
+    const musicBtn = document.getElementById("music-btn");
+    bgm.volume = 0.5;
+
+    function updateMusic() {
+      if (musicOff) {
+        bgm.pause();
+        musicBtn.textContent = "Play Music";
+      } else {
+        musicBtn.textContent = "No Music";
+        bgm.play().catch(() => {
+          document.body.addEventListener("click", () => {
+            if (!musicOff) bgm.play();
+          }, { once: true });
+        });
+      }
     }
+
+    updateMusic();
+
+    musicBtn.onclick = () => {
+      musicOff = !musicOff;
+      localStorage.setItem("musicOff", musicOff);
+      updateMusic();
+    };
 
     document.getElementById("quit-btn").onclick = () => {
       window.location.href = "index.html";
