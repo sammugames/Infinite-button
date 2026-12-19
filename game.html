@@ -11,20 +11,19 @@
   <div class="top-bar">
     <h2>Score: <span id="score">0</span> / 100</h2>
     <div>
-      <button id="music-btn">No Music</button>
+      <button id="music-btn">Play Music</button>
       <button id="quit-btn">Quit</button>
     </div>
   </div>
 
   <div id="grid" class="grid-10x10"></div>
 
-  <audio id="bgm" src="bgm.mp3" loop></audio>
+  <audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
 
   <script>
     const score = localStorage.getItem("score") || 0;
     const cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
     const winnerBtn = Number(localStorage.getItem("winnerBtn"));
-    let musicOff = localStorage.getItem("musicOff") === "true";
 
     document.getElementById("score").textContent = score;
 
@@ -32,27 +31,28 @@
     const musicBtn = document.getElementById("music-btn");
     bgm.volume = 0.5;
 
-    function updateMusic() {
-      if (musicOff) {
+    musicBtn.onclick = () => {
+      if (bgm.paused) {
+        bgm.play().then(() => {
+          musicBtn.textContent = "No Music";
+          localStorage.setItem("musicOff", "false");
+        }).catch(() => {
+          alert("bgm.mp3 load nahi ho paayi! Check karo ki file valid mp3 hai.");
+        });
+      } else {
         bgm.pause();
         musicBtn.textContent = "Play Music";
-      } else {
-        musicBtn.textContent = "No Music";
-        bgm.play().catch(() => {
-          document.body.addEventListener("click", () => {
-            if (!musicOff) bgm.play();
-          }, { once: true });
-        });
+        localStorage.setItem("musicOff", "true");
       }
-    }
-
-    updateMusic();
-
-    musicBtn.onclick = () => {
-      musicOff = !musicOff;
-      localStorage.setItem("musicOff", musicOff);
-      updateMusic();
     };
+
+    if (localStorage.getItem("musicOff") === "false") {
+      bgm.play().then(() => {
+        musicBtn.textContent = "No Music";
+      }).catch(() => {
+        musicBtn.textContent = "Play Music";
+      });
+    }
 
     document.getElementById("quit-btn").onclick = () => {
       window.location.href = "index.html";
