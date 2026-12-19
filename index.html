@@ -1,10 +1,35 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device=width, initial-scale=1.0">
-<title> INFINITE BUTTON </title>
-<script src="https://cdntailswindcss.com"></script>
+<head> <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width. initial-scale=1.0">
+<title>INFINITE BUTTONS:100vaults </title>
+<link rel="stylesheet" href="style.css">
 </head>
+<body>
+    <div class="box">
+<h1>welcome to infinite buttons</h1>
+<button id="sound-btn">sound: ON</button>
+<button id="start-btn">Start game</button>
+</div>
+<audio id="bgm" src="bgm.mp3" loop></audio>
+<script>
+let soundOn = localstorage.getitem("soundOn") !==false
+const soundBtn = document.getElementByid("sound-btn");
+const startBtn = document.getElementById("start-btn");
+const bgm = document.getElementById("bgm");
+siundBtn.textcontent = soundOn ? "Sound: ON" :  "SOUND: OFF"
+if (soundOn) {
+    bgm.play();
+}else{
+    bgm.pause();
+  }
+};
+startBtn.onclick = () => {
+    localstorage.setItem("score",0);
+     localstorage.setItem("cleared",JSON.stringify([]));
+     localstorage.setItem("winnerBtn", Math.floor(Math.random() * 100) +1);
+     windoe.location.href="game.html";
+};
+</script>
+</body>
 </html>
-
