@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button 15 - Truth or Dare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box" id="main-box">
+    <div class="timer-text">Time: <span id="timer">10</span>s</div>
+    <h1>TRUTH OR DARE?</h1>
+    <p>Choose fast before time runs out!</p>
+    <button id="truth-btn" style="background-color:#3b82f6;">TRUTH</button>
+    <button id="dare-btn">DARE</button>
+  </div>
+
+  <script>
+    let time = 10;
+    const timerEl = document.getElementById("timer");
+    const box = document.getElementById("main-box");
+
+    const countdown = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(countdown);
+        alert("Too scared to choose? Game Over!");
+        window.location.href = "index.html";
+      }
+    }, 1000);
+
+    function finishBtn(change) {
+      let score = Math.max(0, Number(localStorage.getItem("score") || 0) + change);
+      let cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
+      cleared.push(Number(localStorage.getItem("currentBtn")));
+      localStorage.setItem("score", score);
+      localStorage.setItem("cleared", JSON.stringify(cleared));
+      window.location.href = "game.html";
+    }
+
+    document.getElementById("truth-btn").onclick = () => {
+      clearInterval(countdown);
+      const truths = [
+        "Have you ever blamed lag when you actually just played badly?",
+        "Did you secretly hope this button was the Winner button?",
+        "Be honest: are you just clicking randomly without reading?"
+      ];
+      const q = truths[Math.floor(Math.random() * truths.length)];
+      box.innerHTML = `
+        <h1>TRUTH</h1>
+        <p>${q}</p>
+        <button onclick="finishBtn(1)">I Admit It (+1 Score)</button>
+      `;
+    };
+
+    document.getElementById("dare-btn").onclick = () => {
+      clearInterval(countdown);
+      const outcome = Math.floor(Math.random() * 3);
+
+      if (outcome === 0) {
+        const roasts = [
+          "Sammu says: Your reaction speed is slower than Windows XP booting up!",
+          "Sammu says: Even a broken clock gets things right twice a day, what's your excuse?",
+          "Sammu says: You click with the confidence of a pro and the accuracy of a potato."
+        ];
+        const r = roasts[Math.floor(Math.random() * roasts.length)];
+        box.innerHTML = `
+          <h1 style="color:#facc15;">SAVAGE ROAST</h1>
+          <p>${r}</p>
+          <button onclick="finishBtn(1)">Accept Roast (+1 Score)</button>
+        `;
+      } else if (outcome === 1) {
+        box.innerHTML = `
+          <h1 style="color:#ef4444;">DARE PENALTY!</h1>
+          <p>Bad luck! You lost 2 points from your score.</p>
+          <button onclick="finishBtn(-2)">Continue (-2 Score)</button>
+        `;
+      } else {
+        let lockTime = 10;
+        box.innerHTML = `
+          <h1 style="color:#ef4444;">SCREEN LOCKED!</h1>
+          <p>You triggered a trap! Wait <span id="lock-timer">10</span>s to unlock.</p>
+        `;
+        const lockInterval = setInterval(() => {
+          lockTime--;
+          document.getElementById("lock-timer").textContent = lockTime;
+          if (lockTime <= 0) {
+            clearInterval(lockInterval);
+            finishBtn(1);
+          }
+        }, 1000);
+      }
+    };
+  </script>
+
+</body>
+</html>

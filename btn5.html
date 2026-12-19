@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button 5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box" style="height:350px; position:relative; overflow:hidden;">
+    <div class="timer-text">Time: <span id="timer">10</span>s</div>
+    <h1>Catch the moving button!</h1>
+    <button id="catch-btn" style="position:absolute; top:50%; left:40%;">CATCH ME</button>
+  </div>
+
+  <script>
+    let time = 10;
+    const timerEl = document.getElementById("timer");
+    const catchBtn = document.getElementById("catch-btn");
+
+    const countdown = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(countdown);
+        clearInterval(jump);
+        alert("Too slow! Game Over.");
+        window.location.href = "index.html";
+      }
+    }, 1000);
+
+    const jump = setInterval(() => {
+      catchBtn.style.top = Math.floor(Math.random() * 70 + 15) + "%";
+      catchBtn.style.left = Math.floor(Math.random() * 65 + 5) + "%";
+    }, 650);
+
+    catchBtn.onclick = () => {
+      clearInterval(countdown);
+      clearInterval(jump);
+      let score = Number(localStorage.getItem("score") || 0) + 1;
+      let cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
+      cleared.push(Number(localStorage.getItem("currentBtn")));
+      localStorage.setItem("score", score);
+      localStorage.setItem("cleared", JSON.stringify(cleared));
+      window.location.href = "game.html";
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box">
+    <div class="timer-text">Time: <span id="timer">10</span>s</div>
+    <h1>Type this code fast: <span style="color:#10b981;">HACK99</span></h1>
+    <input id="code-input" type="text" placeholder="Type here..." style="padding:10px; font-size:1.1rem; border-radius:8px; border:none; width:80%; margin-bottom:15px; text-align:center;">
+    <br>
+    <button id="submit-btn">Submit</button>
+  </div>
+
+  <script>
+    let time = 10;
+    const timerEl = document.getElementById("timer");
+    const input = document.getElementById("code-input");
+    input.focus();
+
+    const countdown = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(countdown);
+        alert("Time's up! Game Over.");
+        window.location.href = "index.html";
+      }
+    }, 1000);
+
+    document.getElementById("submit-btn").onclick = () => {
+      if (input.value.trim().toUpperCase() === "HACK99") {
+        clearInterval(countdown);
+        let score = Number(localStorage.getItem("score") || 0) + 1;
+        let cleared = JSON.parse(localStorage.getItem("cleared") || "[]");
+        cleared.push(Number(localStorage.getItem("currentBtn")));
+        localStorage.setItem("score", score);
+        localStorage.setItem("cleared", JSON.stringify(cleared));
+        window.location.href = "game.html";
+      } else {
+        clearInterval(countdown);
+        alert("Wrong code! Game Over.");
+        window.location.href = "index.html";
+      }
+    };
+  </script>
+
+</body>
+</html>
