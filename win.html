@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Won!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="confetti" style="position:fixed; top:0; left:0; pointer-events:none;"></canvas>
+
+  <div class="box">
+    <h1>YOU FOUND THE WINNING BUTTON!</h1>
+    <p>Buttons Cleared: <span id="final-score">0</span></p>
+    <button id="again-btn">Play Again</button>
+  </div>
+
+  <script src="sound.js"></script>
+  <script>
+    document.getElementById("final-score").textContent = localStorage.getItem("score") || 0;
+    playWin();
+
+    document.getElementById("again-btn").onclick = () => {
+      window.location.href = "index.html";
+    };
+
+    const canvas = document.getElementById("confetti");
+    const ctx2 = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 4,
+      color: ["#ef4444", "#facc15", "#10b981", "#3b82f6", "#a855f7"][Math.floor(Math.random() * 5)],
+      speed: Math.random() * 3 + 2
+    }));
+
+    function draw() {
+      ctx2.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        ctx2.fillStyle = p.color;
+        ctx2.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = -10;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+
+</body>
+</html>
