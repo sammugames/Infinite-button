@@ -8,22 +8,27 @@
 </head>
 <body>
 
-  <canvas id="confetti" style="position:fixed; top:0; left:0; pointer-events:none;"></canvas>
+  <canvas id="confetti" style="position:fixed; top:0; left:0; pointer-events:none; z-index:999;"></canvas>
 
   <div class="box">
     <h1>YOU FOUND THE WINNING BUTTON!</h1>
     <p>Buttons Cleared: <span id="final-score">0</span></p>
-    <button id="again-btn">Play Again</button>
+    <button id="again-btn" onclick="window.location.href='index.html'">Play Again</button>
   </div>
 
   <script src="sound.js"></script>
   <script>
     document.getElementById("final-score").textContent = localStorage.getItem("score") || 0;
-    playWin();
 
     document.getElementById("again-btn").onclick = () => {
       window.location.href = "index.html";
     };
+
+    try {
+      if (typeof playWin === "function") {
+        playWin();
+      }
+    } catch (e) {}
 
     const canvas = document.getElementById("confetti");
     const ctx2 = canvas.getContext("2d");
